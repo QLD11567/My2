@@ -191,8 +191,8 @@ function swapPage(type){
     }
 }
 
-// 已修改为你指定跳转网址
-let jumpUrl = "https://qld11567.github.io/My/";
+// 固定目标跳转地址
+const jumpUrl = "https://qld11567.github.io/My/";
 let timer = null;
 
 function loginFunc(){
@@ -210,15 +210,16 @@ function loginFunc(){
     timer = setInterval(()=>{
         num--;
         document.getElementById('countNum').innerText = num;
-        if(num<=0){
+        if(num <= 0){
             clearInterval(timer);
-            goJump();
+            window.open(jumpUrl,"_self");
         }
     },1000);
 }
 
+// 手动跳转强制打开页面
 function goJump(){
-    location.href = jumpUrl;
+    window.open(jumpUrl,"_self");
 }
 
 function regFunc(){
