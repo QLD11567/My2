@@ -1,309 +1,260 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>账号注册登录</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: SimHei, sans-serif;
-        }
-        body {
-            background: #e8edf2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .wrap-box {
-            width: 420px;
-            border: 2px solid #444;
-            padding: 35px;
-            background: #ffffff;
-        }
-        .tab-switch {
-            display: flex;
-            border-bottom: 1px solid #999;
-            margin-bottom: 25px;
-        }
-        .tab-item {
-            flex: 1;
-            text-align: center;
-            padding: 10px 0;
-            font-size: 16px;
-            cursor: pointer;
-            border: 1px solid transparent;
-        }
-        .tab-item.active {
-            border: 1px solid #444;
-            border-bottom-color: #fff;
-            margin-bottom: -1px;
-        }
-        .form-box {
-            display: none;
-        }
-        .form-box.show {
-            display: block;
-        }
-        .input-row {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 15px;
-            color: #333;
-        }
-        input {
-            width: 100%;
-            height: 40px;
-            padding: 0 10px;
-            border: 1px solid #666;
-            font-size: 14px;
-        }
-        .code-row {
-            display: flex;
-            gap: 10px;
-        }
-        .code-row input {
-            flex: 1;
-        }
-        .send-code-btn {
-            width: 110px;
-            height: 40px;
-            border: 1px solid #666;
-            background: #f5f5f5;
-            cursor: pointer;
-        }
-        .tip-notice {
-            font-size: 13px;
-            color: #666;
-            margin: 5px 0 10px 0;
-        }
-        .radio-group {
-            display: flex;
-            gap: 25px;
-            padding: 8px 0;
-        }
-        .radio-group input {
-            width: auto;
-            height: auto;
-            margin-right: 5px;
-        }
-        .check-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin: 15px 0;
-        }
-        .submit-btn {
-            width: 100%;
-            height: 42px;
-            background: #2c5282;
-            color: #fff;
-            border: 1px solid #222;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .submit-btn:hover {
-            background: #1f3d61;
-        }
-        .tip-text {
-            margin-top: 18px;
-            text-align: center;
-            font-size: 14px;
-            color: #555;
-        }
-        .tip-text a {
-            color: #2c5282;
-            text-decoration: none;
-        }
-        .success-page {
-            display: none;
-            text-align: center;
-            padding: 40px 0;
-        }
-        .success-icon {
-            font-size: 80px;
-            color: #00b42a;
-            margin-bottom: 20px;
-        }
-        .success-title {
-            font-size: 24px;
-            color: #333;
-            margin-bottom: 15px;
-        }
-        .count-tip {
-            font-size: 15px;
-            color: #666;
-            margin-bottom: 30px;
-        }
-        .operate-btn {
-            padding: 10px 25px;
-            border: 1px solid #444;
-            background: #f0f0f0;
-            cursor: pointer;
-            font-size: 15px;
-            margin: 0 8px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>账号登录注册系统</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+body{
+    background-color: #eef1f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.main-wrap{
+    width: 360px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    padding: 25px;
+}
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+.input-item{
+    margin-bottom: 15px;
+}
+input{
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.btn{
+    width: 100%;
+    height: 42px;
+    background: #2d8cf0;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+.btn:hover{
+    background: #2478d8;
+}
+.link-text{
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #666;
+}
+.link-text a{
+    color: #2d8cf0;
+    text-decoration: none;
+    margin: 0 6px;
+}
+.tips-text{
+    font-size: 12px;
+    color: #999;
+    margin: 5px 0;
+    text-align: center;
+}
+.success-panel{
+    text-align: center;
+    padding: 30px 0;
+    display: none;
+}
+.ok-icon{
+    font-size: 50px;
+    color: #52c41a;
+    margin-bottom: 15px;
+}
+.count-txt{
+    margin: 15px 0;
+    font-size: 14px;
+}
+.hide{
+    display: none;
+}
+</style>
 </head>
 <body>
-    <div class="wrap-box">
-        <div class="tab-switch">
-            <div class="tab-item active" onclick="switchForm('register')">注册账号</div>
-            <div class="tab-item" onclick="switchForm('login')">登录账号</div>
+<div class="main-wrap">
+    <!-- 登录面板 -->
+    <div id="loginPanel">
+        <h2>账号登录</h2>
+        <div class="input-item">
+            <input type="text" placeholder="用户名" id="loginUser">
         </div>
-
-        <!-- 注册表单 -->
-        <div class="form-box show" id="register">
-            <div class="input-row">
-                <label>用户名</label>
-                <input type="text" id="regUser" placeholder="请输入用户名">
-            </div>
-            <div class="input-row">
-                <label>登录密码</label>
-                <input type="password" id="regPwd" placeholder="请设置密码">
-            </div>
-            <div class="input-row">
-                <label>确认密码</label>
-                <input type="password" id="rePwd" placeholder="再次输入密码">
-            </div>
-            <div class="input-row">
-                <label>电子邮箱</label>
-                <input type="email" id="regEmail" placeholder="请填写邮箱地址">
-            </div>
-            <div class="input-row">
-                <label>邮箱验证码</label>
-                <div class="tip-notice">请向miber567@163.com发送：我需要验证码</div>
-                <div class="code-row">
-                    <input type="text" id="emailCode" placeholder="请输入收到的验证码">
-                    <button class="send-code-btn" onclick="sendEmailCode()">获取验证码</button>
-                </div>
-            </div>
-            <div class="input-row">
-                <label>性别</label>
-                <div class="radio-group">
-                    <input type="radio" name="gender" checked>男
-                    <input type="radio" name="gender">女
-                </div>
-            </div>
-            <div class="check-row">
-                <input type="checkbox" id="agree">
-                <label>同意用户使用协议</label>
-            </div>
-            <button class="submit-btn" onclick="checkRegister()">提交注册</button>
+        <div class="input-item">
+            <input type="password" placeholder="密码" id="loginPwd">
         </div>
-
-        <!-- 登录表单 -->
-        <div class="form-box" id="login">
-            <div class="input-row">
-                <label>用户名</label>
-                <input type="text" id="loginUser" placeholder="输入账号">
-            </div>
-            <div class="input-row">
-                <label>登录密码</label>
-                <input type="password" id="loginPwd" placeholder="输入密码">
-            </div>
-            <button class="submit-btn" onclick="checkLogin()">立即登录</button>
-            <div class="tip-text">忘记密码？<a href="#">点击找回</a></div>
-        </div>
-
-        <!-- 注册成功页面 -->
-        <div class="success-page" id="successRegister">
-            <div class="success-icon">✓</div>
-            <div class="success-title">恭喜你注册完成</div>
-            <button class="operate-btn" onclick="backToRegister()">返回注册页</button>
-        </div>
-
-        <!-- 登录成功页面 -->
-        <div class="success-page" id="successLogin">
-            <div class="success-icon">✓</div>
-            <div class="success-title">登录成功</div>
-            <div class="count-tip" id="countDown">3秒后自动跳转个人主页</div>
-            <button class="operate-btn" onclick="goToHome()">立即跳转</button>
+        <button class="btn" onclick="loginFunc()">登录</button>
+        <div class="link-text">
+            暂无账号 <a href="javascript:swapPage('reg')">立即注册</a>
+            <a href="javascript:swapPage('findPwd')">找回密码</a>
         </div>
     </div>
 
-    <script>
-        // 页面切换
-        function switchForm(type){
-            let tabs = document.querySelectorAll('.tab-item');
-            tabs.forEach(item=>item.classList.remove('active'));
-            event.target.classList.add('active');
+    <!-- 注册面板 -->
+    <div id="regPanel" class="hide">
+        <h2>账号注册</h2>
+        <div class="input-item">
+            <input type="text" placeholder="用户名" id="regUser">
+        </div>
+        <div class="input-item">
+            <input type="password" placeholder="设置密码" id="regPwd">
+        </div>
+        <div class="input-item">
+            <input type="password" placeholder="确认密码" id="regRePwd">
+        </div>
+        <div class="input-item">
+            <input type="email" placeholder="电子邮箱" id="regEmail">
+        </div>
+        <p class="tips-text">向miber567@163.com发送：我需要验证码</p>
+        <div class="input-item">
+            <input type="text" placeholder="邮箱验证码" id="regCode">
+        </div>
+        <button class="btn" onclick="regFunc()">提交注册</button>
+        <div class="link-text">
+            <a href="javascript:swapPage('login')">返回登录</a>
+        </div>
+    </div>
 
-            document.querySelectorAll('.form-box').forEach(item=>item.classList.remove('show'));
-            document.getElementById(type).classList.add('show');
+    <!-- 新增找回密码面板 -->
+    <div id="findPwdPanel" class="hide">
+        <h2>找回密码</h2>
+        <div class="input-item">
+            <input type="text" placeholder="你的用户名" id="findUser">
+        </div>
+        <div class="input-item">
+            <input type="email" placeholder="你的电子邮箱" id="findEmail">
+        </div>
+        <p class="tips-text">向miber567@163.com发送：我需要验证码</p>
+        <div class="input-item">
+            <input type="text" placeholder="填写验证码" id="findCode">
+        </div>
+        <div class="input-item">
+            <input type="password" placeholder="新设密码" id="findNewPwd">
+        </div>
+        <button class="btn" onclick="resetPwdFunc()">重置密码</button>
+        <div class="link-text">
+            <a href="javascript:swapPage('login')">返回登录</a>
+        </div>
+    </div>
 
-            document.getElementById('successRegister').style.display='none';
-            document.getElementById('successLogin').style.display='none';
+    <!-- 登录成功面板 -->
+    <div id="loginSuccess" class="success-panel">
+        <div class="ok-icon">✓</div>
+        <h3>登录成功</h3>
+        <div class="count-txt">
+            <span id="countNum">3</span>秒后自动跳转
+        </div>
+        <button class="btn" onclick="goJump()">立即跳转</button>
+    </div>
+
+    <!-- 注册成功面板 -->
+    <div id="regSuccess" class="success-panel">
+        <div class="ok-icon">✓</div>
+        <h3>注册成功</h3>
+        <button class="btn" onclick="swapPage('login')">返回登录</button>
+    </div>
+</div>
+
+<script>
+// 页面切换
+function swapPage(type){
+    document.getElementById('loginPanel').style.display='none';
+    document.getElementById('regPanel').style.display='none';
+    document.getElementById('findPwdPanel').style.display='none';
+    document.getElementById('loginSuccess').style.display='none';
+    document.getElementById('regSuccess').style.display='none';
+
+    if(type==='login'){
+        document.getElementById('loginPanel').style.display='block';
+    }else if(type==='reg'){
+        document.getElementById('regPanel').style.display='block';
+    }else if(type==='findPwd'){
+        document.getElementById('findPwdPanel').style.display='block';
+    }
+}
+
+// 跳转地址自行修改
+let jumpUrl = "https://qld11567.github.io/My2/";
+let timer = null;
+
+// 登录逻辑
+function loginFunc(){
+    let u = document.getElementById('loginUser').value.trim();
+    let p = document.getElementById('loginPwd').value.trim();
+    if(!u||!p){
+        alert('用户名和密码不能为空');
+        return;
+    }
+    document.getElementById('loginPanel').style.display='none';
+    document.getElementById('loginSuccess').style.display='block';
+    let num = 3;
+    document.getElementById('countNum').innerText = num;
+    clearInterval(timer);
+    timer = setInterval(()=>{
+        num--;
+        document.getElementById('countNum').innerText = num;
+        if(num<=0){
+            clearInterval(timer);
+            goJump();
         }
+    },1000);
+}
 
-        // 发送验证码校验
-        function sendEmailCode(){
-            let email = document.getElementById('regEmail').value.trim();
-            let reg = /^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/;
-            if(!email) return alert('请先填写邮箱地址');
-            if(!reg.test(email)) return alert('邮箱格式不正确');
-            alert(`已向 ${email} 发起验证，请按提示邮件获取验证码`);
-        }
+function goJump(){
+    location.href = jumpUrl;
+}
 
-        // 注册校验
-        function checkRegister(){
-            let user = document.getElementById('regUser').value.trim();
-            let pwd = document.getElementById('regPwd').value.trim();
-            let repwd = document.getElementById('rePwd').value.trim();
-            let email = document.getElementById('regEmail').value.trim();
-            let code = document.getElementById('emailCode').value.trim();
-            let agree = document.getElementById('agree').checked;
-            let reg = /^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/;
+// 注册校验
+function regFunc(){
+    let u=document.getElementById('regUser').value.trim();
+    let p=document.getElementById('regPwd').value.trim();
+    let rp=document.getElementById('regRePwd').value.trim();
+    let e=document.getElementById('regEmail').value.trim();
+    let c=document.getElementById('regCode').value.trim();
+    if(!u||!p||!rp||!e||!c){
+        alert('请填写完整信息');
+        return;
+    }
+    if(p!==rp){
+        alert('两次密码输入不一致');
+        return;
+    }
+    document.getElementById('regPanel').style.display='none';
+    document.getElementById('regSuccess').style.display='block';
+}
 
-            if(!user) return alert('请填写用户名');
-            if(pwd.length<6) return alert('密码长度不能少于6位');
-            if(pwd!==repwd) return alert('两次输入密码不一致');
-            if(!reg.test(email)) return alert('邮箱格式不正确');
-            if(!code) return alert('请填写邮箱验证码');
-            if(!agree) return alert('请勾选同意协议');
-
-            document.querySelectorAll('.form-box').forEach(item=>item.classList.remove('show'));
-            document.getElementById('successRegister').style.display='block';
-        }
-
-        // 返回注册页
-        function backToRegister(){
-            document.getElementById('successRegister').style.display='none';
-            document.getElementById('register').classList.add('show');
-        }
-
-        // 登录校验 + 启动倒计时跳转
-        function checkLogin(){
-            let user = document.getElementById('loginUser').value.trim();
-            let pwd = document.getElementById('loginPwd').value.trim();
-            if(!user||!pwd) return alert('账号和密码不能为空');
-
-            document.querySelectorAll('.form-box').forEach(item=>item.classList.remove('show'));
-            document.getElementById('successLogin').style.display='block';
-
-            // 3秒倒计时自动跳转
-            let time = 3;
-            const tipDom = document.getElementById('countDown');
-            const timer = setInterval(()=>{
-                time--;
-                tipDom.innerText = `${time}秒后自动跳转个人主页`;
-                if(time <= 0){
-                    clearInterval(timer);
-                    goToHome();
-                }
-            },1000);
-        }
-
-        // 跳转指定网址
-        function goToHome(){
-            window.location.href = "https://qld11567.github.io/My/";
-        }
-    </script>
+// 找回密码提交
+function resetPwdFunc(){
+    let fu=document.getElementById('findUser').value.trim();
+    let fe=document.getElementById('findEmail').value.trim();
+    let fc=document.getElementById('findCode').value.trim();
+    let fnp=document.getElementById('findNewPwd').value.trim();
+    if(!fu||!fe||!fc||!fnp){
+        alert('请补齐所有内容');
+        return;
+    }
+    alert('密码重置提交完成');
+    swapPage('login');
+}
+</script>
 </body>
 </html>
