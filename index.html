@@ -134,7 +134,7 @@ input{
         </div>
     </div>
 
-    <!-- 新增找回密码面板 -->
+    <!-- 找回密码面板 -->
     <div id="findPwdPanel" class="hide">
         <h2>找回密码</h2>
         <div class="input-item">
@@ -175,7 +175,6 @@ input{
 </div>
 
 <script>
-// 页面切换
 function swapPage(type){
     document.getElementById('loginPanel').style.display='none';
     document.getElementById('regPanel').style.display='none';
@@ -192,11 +191,10 @@ function swapPage(type){
     }
 }
 
-// 跳转地址自行修改
-let jumpUrl = "https://qld11567.github.io/My2/";
+// 已修改为你指定跳转网址
+let jumpUrl = "https://qld11567.github.io/My/";
 let timer = null;
 
-// 登录逻辑
 function loginFunc(){
     let u = document.getElementById('loginUser').value.trim();
     let p = document.getElementById('loginPwd').value.trim();
@@ -223,7 +221,6 @@ function goJump(){
     location.href = jumpUrl;
 }
 
-// 注册校验
 function regFunc(){
     let u=document.getElementById('regUser').value.trim();
     let p=document.getElementById('regPwd').value.trim();
@@ -242,7 +239,6 @@ function regFunc(){
     document.getElementById('regSuccess').style.display='block';
 }
 
-// 找回密码提交
 function resetPwdFunc(){
     let fu=document.getElementById('findUser').value.trim();
     let fe=document.getElementById('findEmail').value.trim();
